@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jean K. Sossou | Translator, Interpreter & Researcher</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --forest:   #1a3a2a;
+      --forest2:  #224d38;
+      --forest3:  #2d6147;
+      --sage:     #5a8c72;
+      --sage-lt:  #8aba9e;
+      --cream:    #f8f5f0;
+      --cream2:   #ede8e0;
+      --warm:     #d4c9b8;
+      --ink:      #1e1e1e;
+      --mid:      #6b6b6b;
+      --gold:     #c4963a;
+      --gold-lt:  #ddb76a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 3rem;
+      background: rgba(26,58,42,.97);
+      backdrop-filter: blur(8px);
+    }
+    .nav-brand {
+      font-family: 'Lora', serif;
+      font-size: 1rem; font-weight: 500;
+      color: var(--sage-lt); letter-spacing: .04em;
+    }
+    .nav-brand span { color: var(--gold-lt); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
+      color: rgba(255,255,255,.5); text-decoration: none; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--sage-lt); }
+    .nav-badge {
+      padding: .4rem 1rem;
+      background: var(--gold); color: var(--forest);
+      font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+      font-weight: 600; border-radius: 2px;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: var(--forest);
+      display: grid; grid-template-columns: 1.1fr .9fr;
+      padding-top: 5rem;
+      position: relative; overflow: hidden;
+    }
+    /* subtle pattern */
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 20% 50%, rgba(90,140,114,.12) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(196,150,58,.08) 0%, transparent 40%);
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 5rem 3.5rem 5rem 3.5rem;
+      position: relative;
+    }
+    .hero-langs {
+      display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 2rem;
+    }
+    .lang-chip {
+      padding: .25rem .75rem;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 999px;
+      font-size: .68rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--sage-lt); font-weight: 500;
+    }
+    .lang-chip.native { background: rgba(196,150,58,.2); border-color: rgba(196,150,58,.4); color: var(--gold-lt); }
+    .hero-name {
+      font-family: 'Lora', serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 600; line-height: 1.1;
+      color: #fff; margin-bottom: .75rem;
+    }
+    .hero-name em { font-style: italic; color: var(--gold-lt); }
+    .hero-role {
+      font-size: .85rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--sage-lt); margin-bottom: 1.5rem; font-weight: 500;
+    }
+    .hero-divider {
+      width: 50px; height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin-bottom: 1.5rem;
+    }
+    .hero-summary {
+      font-size: .97rem; color: rgba(255,255,255,.6);
+      max-width: 480px; line-height: 1.85; margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-sage {
+      padding: .8rem 1.8rem;
+      background: var(--sage); color: #fff;
+      font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
+      text-decoration: none; font-weight: 600;
+      border-radius: 4px; transition: all .25s;
+    }
+    .btn-sage:hover { background: var(--forest3); transform: translateY(-2px); }
+    .btn-ghost-light {
+      padding: .8rem 1.8rem;
+      background: transparent; color: var(--sage-lt);
+      border: 1px solid rgba(90,140,114,.5);
+      font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
+      text-decoration: none; font-weight: 500;
+      border-radius: 4px; transition: all .25s;
+    }
+    .btn-ghost-light:hover { background: rgba(90,140,114,.1); }
+
+    .hero-right {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 5rem 3.5rem 5rem 2rem;
+      position: relative;
+    }
+    .stats-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .stats-row {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.5rem; margin-bottom: 1.5rem;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Lora', serif;
+      font-size: 1.8rem; font-weight: 600;
+      color: var(--gold-lt); line-height: 1;
+    }
+    .stat-lbl { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-top: .3rem; }
+    .lang-bars { display: flex; flex-direction: column; gap: .85rem; }
+    .lang-bar-item {}
+    .lang-bar-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: .35rem;
+    }
+    .lang-name { font-size: .82rem; color: rgba(255,255,255,.75); font-weight: 500; }
+    .lang-level { font-size: .7rem; color: rgba(255,255,255,.35); }
+    .lang-track {
+      height: 4px; background: rgba(255,255,255,.08); border-radius: 999px; overflow: hidden;
+    }
+    .lang-fill { height: 100%; border-radius: 999px; transition: width 1.2s ease; }
+    .fill-native { background: linear-gradient(90deg, var(--gold), var(--gold-lt)); width: 100%; }
+    .fill-c2     { background: linear-gradient(90deg, var(--sage), var(--sage-lt)); width: 95%; }
+    .fill-near   { background: linear-gradient(90deg, var(--sage), var(--sage-lt)); width: 92%; }
+    .fill-a2     { background: linear-gradient(90deg, #6b8caa, #9ab4cc); width: 30%; }
+    .fill-a1     { background: linear-gradient(90deg, #6b8caa, #9ab4cc); width: 15%; }
+
+    /* ── SECTION BASE ── */
+    section { padding: 5.5rem 3rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .sec-eyebrow {
+      font-size: .68rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--sage); font-weight: 600;
+      display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem;
+    }
+    .sec-eyebrow::before { content: ''; width: 24px; height: 2px; background: var(--sage); }
+    .sec-title {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 500; color: var(--forest);
+      line-height: 1.2;
+    }
+    .sec-title em { font-style: italic; color: var(--sage); }
+    .sec-divider { width: 40px; height: 2px; background: var(--gold); margin: 1rem 0 2.5rem; }
+
+    /* ── EXPERTISE ── */
+    #expertise { background: var(--cream2); }
+    .expertise-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+    .exp-card {
+      background: var(--cream);
+      border: 1px solid var(--warm);
+      border-radius: 10px;
+      padding: 2rem 1.75rem;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+    }
+    .exp-card:hover { border-color: var(--sage); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(26,58,42,.08); }
+    .exp-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+    .exp-title {
+      font-family: 'Lora', serif;
+      font-size: 1.1rem; font-weight: 500; color: var(--forest);
+      margin-bottom: .6rem;
+    }
+    .exp-desc { font-size: .87rem; color: var(--mid); line-height: 1.7; }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--cream); }
+    .exp-tabs {
+      display: flex; gap: 0; border-bottom: 2px solid var(--warm);
+      margin-bottom: 3rem; flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: .75rem 1.5rem;
+      font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
+      font-weight: 600; cursor: pointer; border: none; background: none;
+      color: var(--mid); border-bottom: 2px solid transparent;
+      margin-bottom: -2px; transition: all .2s; font-family: 'Outfit', sans-serif;
+    }
+    .tab-btn.active { color: var(--forest); border-bottom-color: var(--forest3); }
+    .tab-btn:hover:not(.active) { color: var(--forest); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 6px; top: 0; bottom: 0;
+      width: 1px; background: linear-gradient(to bottom, var(--sage), transparent);
+    }
+    .t-item {
+      position: relative; padding: 0 0 2.5rem 2rem;
+    }
+    .t-dot {
+      position: absolute; left: -1.75rem; top: .3rem;
+      width: 13px; height: 13px; border-radius: 50%;
+      background: var(--cream); border: 2px solid var(--sage);
+    }
+    .t-card {
+      background: var(--cream2); border: 1px solid var(--warm);
+      border-radius: 10px; padding: 1.5rem;
+      transition: border-color .2s;
+    }
+    .t-card:hover { border-color: var(--sage); }
+    .t-header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; margin-bottom: .6rem; }
+    .t-title { font-family: 'Lora', serif; font-size: 1rem; font-weight: 500; color: var(--forest); }
+    .t-meta { text-align: right; }
+    .t-org { font-size: .8rem; color: var(--sage); font-weight: 600; }
+    .t-date { font-size: .72rem; color: var(--mid); margin-top: .15rem; }
+    .t-body { font-size: .87rem; color: var(--mid); }
+    .t-body ul { padding-left: 1.2rem; }
+    .t-body li { margin-bottom: .3rem; }
+    .t-body li::marker { color: var(--sage); }
+    .t-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .85rem; }
+    .t-tag {
+      padding: .18rem .65rem; border-radius: 4px;
+      font-size: .68rem; letter-spacing: .06em; text-transform: uppercase;
+      background: rgba(26,58,42,.07); color: var(--forest3); font-weight: 500;
+    }
+
+    /* ── RESEARCH ── */
+    #research { background: var(--forest); }
+    #research .sec-eyebrow { color: var(--sage-lt); }
+    #research .sec-eyebrow::before { background: var(--sage-lt); }
+    #research .sec-title { color: #fff; }
+    #research .sec-title em { color: var(--gold-lt); }
+    #research .sec-divider { background: var(--gold); }
+    .research-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 12px; padding: 2rem;
+      margin-bottom: 1.5rem;
+      transition: border-color .25s;
+    }
+    .research-card:hover { border-color: rgba(196,150,58,.5); }
+    .research-type {
+      font-size: .65rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--gold-lt); font-weight: 600; margin-bottom: .6rem;
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .research-type::before { content: ''; width: 16px; height: 1px; background: var(--gold-lt); }
+    .research-title {
+      font-family: 'Lora', serif;
+      font-size: 1.1rem; font-style: italic;
+      color: rgba(255,255,255,.9); line-height: 1.5; margin-bottom: .75rem;
+    }
+    .research-desc { font-size: .87rem; color: rgba(255,255,255,.45); line-height: 1.7; }
+    .research-venue {
+      margin-top: 1rem;
+      display: flex; align-items: center; gap: .75rem;
+      font-size: .75rem; color: rgba(255,255,255,.35);
+    }
+    .research-venue strong { color: var(--sage-lt); }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--cream2); }
+    .skills-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .skills-group { margin-bottom: 2rem; }
+    .skills-group-title {
+      font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--sage); font-weight: 600; margin-bottom: 1rem;
+      padding-bottom: .5rem; border-bottom: 1px solid var(--warm);
+    }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .s-pill {
+      padding: .35rem .9rem; border-radius: 6px;
+      font-size: .8rem; font-weight: 400;
+      background: var(--cream); color: var(--ink);
+      border: 1px solid var(--warm);
+      transition: all .2s;
+    }
+    .s-pill:hover { background: var(--forest); color: var(--sage-lt); border-color: var(--forest); }
+    .s-pill.highlight { background: rgba(26,58,42,.08); border-color: var(--sage); color: var(--forest3); }
+    .cert-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1rem 0; border-bottom: 1px solid var(--warm);
+    }
+    .cert-item:last-child { border-bottom: none; }
+    .cert-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gold); flex-shrink: 0; margin-top: .45rem;
+    }
+    .cert-name { font-size: .9rem; color: var(--ink); font-weight: 500; }
+    .cert-detail { font-size: .78rem; color: var(--mid); margin-top: .1rem; }
+
+    /* ── EDUCATION ── */
+    #education { background: var(--cream); }
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .edu-card {
+      background: var(--cream2); border: 1px solid var(--warm);
+      border-radius: 10px; padding: 2rem;
+      position: relative; overflow: hidden;
+      transition: border-color .25s, transform .25s;
+    }
+    .edu-card:hover { border-color: var(--sage); transform: translateY(-3px); }
+    .edu-card::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--forest), transparent);
+      opacity: 0; transition: opacity .25s;
+    }
+    .edu-card:hover::after { opacity: 1; }
+    .edu-degree { font-family: 'Lora', serif; font-size: 1rem; font-weight: 500; color: var(--forest); margin-bottom: .3rem; }
+    .edu-school { font-size: .87rem; color: var(--sage); font-weight: 600; margin-bottom: .25rem; }
+    .edu-year { font-size: .75rem; color: var(--mid); margin-bottom: .85rem; }
+    .edu-badge {
+      display: inline-block; padding: .2rem .75rem; border-radius: 4px;
+      font-size: .7rem; font-weight: 600; letter-spacing: .06em;
+      background: rgba(26,58,42,.1); color: var(--forest3);
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--forest2); }
+    #contact .sec-eyebrow { color: var(--sage-lt); }
+    #contact .sec-eyebrow::before { background: var(--sage-lt); }
+    #contact .sec-title { color: #fff; }
+    #contact .sec-title em { color: var(--gold-lt); }
+    #contact .sec-divider { background: var(--gold); }
+    .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .contact-intro p { font-size: .95rem; color: rgba(255,255,255,.5); line-height: 1.8; margin-top: 1rem; }
+    .contact-links { display: flex; flex-direction: column; gap: .75rem; margin-top: 2rem; }
+    .c-link {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 8px;
+      text-decoration: none; color: rgba(255,255,255,.8);
+      font-size: .88rem; transition: all .25s;
+    }
+    .c-link:hover { background: rgba(255,255,255,.1); border-color: var(--sage); transform: translateX(4px); }
+    .c-link-icon {
+      width: 36px; height: 36px; border-radius: 6px; flex-shrink: 0;
+      background: rgba(255,255,255,.08);
+      display: flex; align-items: center; justify-content: center; font-size: 1rem;
+    }
+    .c-link-detail small { display: block; font-size: .72rem; color: rgba(255,255,255,.35); margin-top: .1rem; }
+    .ref-cards { display: flex; flex-direction: column; gap: 1rem; }
+    .ref-card {
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+      border-radius: 10px; padding: 1.25rem 1.5rem;
+    }
+    .ref-name { font-family: 'Lora', serif; font-size: .95rem; color: rgba(255,255,255,.85); margin-bottom: .2rem; }
+    .ref-role { font-size: .78rem; color: var(--sage-lt); }
+    .ref-org  { font-size: .75rem; color: rgba(255,255,255,.35); margin-top: .1rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--forest);
+      padding: 2rem 3rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+    .footer-brand { font-family: 'Lora', serif; font-size: .95rem; color: rgba(255,255,255,.4); }
+    .footer-brand em { font-style: italic; color: var(--sage-lt); }
+    footer p { font-size: .72rem; color: rgba(255,255,255,.25); }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .expertise-grid { grid-template-columns: 1fr; }
+      .skills-layout, .edu-grid, .contact-layout { grid-template-columns: 1fr; }
+      nav { padding: 1rem 1.5rem; }
+      .nav-links, .nav-badge { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .hero-left { padding: 4rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">Jean K. <span>Sossou</span></span>
+  <ul class="nav-links">
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <span class="nav-badge">ITI Member</span>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-langs">
+      <span class="lang-chip native">Ewe · Native</span>
+      <span class="lang-chip native">French · Native</span>
+      <span class="lang-chip">Italian · Near-Native</span>
+      <span class="lang-chip">English · C2</span>
+      <span class="lang-chip">German · A2</span>
+      <span class="lang-chip">Romanian · A1</span>
+    </div>
+    <h1 class="hero-name">
+      Jean <em>Komlan</em><br>Sossou
+    </h1>
+    <p class="hero-role">Translator · Interpreter · Early Career Researcher</p>
+    <div class="hero-divider"></div>
+    <p class="hero-summary">
+      Language professional and early career researcher specialising in translation, interpreting,
+      and language pedagogy. Based in Liverpool, UK, with experience spanning academia, humanitarian
+      contexts, and international cultural settings.
+    </p>
+    <div class="hero-ctas">
+      <a href="#experience" class="btn-sage">View Experience</a>
+      <a href="#contact" class="btn-ghost-light">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stats-card">
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-num">6</div>
+          <div class="stat-lbl">Languages</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">3+</div>
+          <div class="stat-lbl">Years Teaching</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">ITI</div>
+          <div class="stat-lbl">Certified</div>
+        </div>
+      </div>
+      <div class="lang-bars">
+        <div class="lang-bar-item">
+          <div class="lang-bar-head"><span class="lang-name">Ewe</span><span class="lang-level">Native</span></div>
+          <div class="lang-track"><div class="lang-fill fill-native"></div></div>
+        </div>
+        <div class="lang-bar-item">
+          <div class="lang-bar-head"><span class="lang-name">French</span><span class="lang-level">Native</span></div>
+          <div class="lang-track"><div class="lang-fill fill-native"></div></div>
+        </div>
+        <div class="lang-bar-item">
+          <div class="lang-bar-head"><span class="lang-name">Italian</span><span class="lang-level">Near-Native</span></div>
+          <div class="lang-track"><div class="lang-fill fill-near"></div></div>
+        </div>
+        <div class="lang-bar-item">
+          <div class="lang-bar-head"><span class="lang-name">English</span><span class="lang-level">C2 Proficiency</span></div>
+          <div class="lang-track"><div class="lang-fill fill-c2"></div></div>
+        </div>
+        <div class="lang-bar-item">
+          <div class="lang-bar-head"><span class="lang-name">German</span><span class="lang-level">A2</span></div>
+          <div class="lang-track"><div class="lang-fill fill-a2"></div></div>
+        </div>
+        <div class="lang-bar-item">
+          <div class="lang-bar-head"><span class="lang-name">Romanian</span><span class="lang-level">A1</span></div>
+          <div class="lang-track"><div class="lang-fill fill-a1"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-eyebrow">What I Do</div>
+      <h2 class="sec-title">Areas of <em>Expertise</em></h2>
+      <div class="sec-divider"></div>
+    </div>
+    <div class="expertise-grid">
+      <div class="exp-card reveal">
+        <span class="exp-icon">🌐</span>
+        <div class="exp-title">Translation & Interpreting</div>
+        <p class="exp-desc">Experienced in simultaneous and dialogue interpreting across academic, humanitarian, and cultural settings. Working combinations include French–Italian, English–Italian, and Ewe–French.</p>
+      </div>
+      <div class="exp-card reveal">
+        <span class="exp-icon">📚</span>
+        <div class="exp-title">Language Teaching</div>
+        <p class="exp-desc">Teaching Italian as a Foreign Language at university level, designing learning materials, facilitating interactive activities, and offering one-to-one student support across A1–C1 levels.</p>
+      </div>
+      <div class="exp-card reveal">
+        <span class="exp-icon">🔬</span>
+        <div class="exp-title">Academic Research</div>
+        <p class="exp-desc">Early career researcher focusing on interpreting as a pedagogical tool, discourse analysis, and humanitarian interpreting. Published and presented at international conferences.</p>
+      </div>
+      <div class="exp-card reveal">
+        <span class="exp-icon">🤝</span>
+        <div class="exp-title">Intercultural Mediation</div>
+        <p class="exp-desc">Served as an intercultural mediator and interpreter at national asylum and international protection hearings, supporting vulnerable communities with linguistic access.</p>
+      </div>
+      <div class="exp-card reveal">
+        <span class="exp-icon">🏛️</span>
+        <div class="exp-title">Humanitarian Interpreting</div>
+        <p class="exp-desc">Contributed to EU-funded projects improving healthcare access for low-language-proficiency migrants, applying specialist knowledge in humanitarian and legal interpreting contexts.</p>
+      </div>
+      <div class="exp-card reveal">
+        <span class="exp-icon">✍️</span>
+        <div class="exp-title">Language Technology</div>
+        <p class="exp-desc">Proficient in CAT tools (SDL Trados Studio), corpus linguistics software (AntConc), and technical tools including Python, SQL, and Linux for language data work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-eyebrow">Career History</div>
+      <h2 class="sec-title">Experience</h2>
+      <div class="sec-divider"></div>
+    </div>
+    <div class="exp-tabs reveal">
+      <button class="tab-btn active" onclick="switchTab('teaching')">Teaching</button>
+      <button class="tab-btn" onclick="switchTab('interpreting')">Interpreting</button>
+      <button class="tab-btn" onclick="switchTab('other')">Other Roles</button>
+    </div>
+
+    <!-- TEACHING -->
+    <div class="tab-content active" id="tab-teaching">
+      <div class="timeline">
+        <div class="t-item reveal">
+          <div class="t-dot"></div>
+          <div class="t-card">
+            <div class="t-header">
+              <div class="t-title">Italian Tutor & Language Assistant</div>
+              <div class="t-meta">
+                <div class="t-org">University of Liverpool</div>
+                <div class="t-date">Sep 2024 – Jun 2025</div>
+              </div>
+            </div>
+            <div class="t-body">
+              <ul>
+                <li>Delivered oral and written Italian classes to undergraduate students</li>
+                <li>Designed and facilitated interactive learning activities and workshops</li>
+                <li>Assessed summative coursework including language portfolios and oral/written exams</li>
+                <li>Provided one-to-one student support and managed the VLE (Canvas)</li>
+                <li>Coordinated departmental social media accounts</li>
+              </ul>
+            </div>
+            <div class="t-tags"><span class="t-tag">Italian</span><span class="t-tag">Higher Education</span><span class="t-tag">Canvas</span><span class="t-tag">Assessment</span></div>
+          </div>
+        </div>
+        <div class="t-item reveal">
+          <div class="t-dot"></div>
+          <div class="t-card">
+            <div class="t-header">
+              <div class="t-title">Lecturer — Dialogue Interpreting for Language Learning</div>
+              <div class="t-meta">
+                <div class="t-org">University of Liverpool</div>
+                <div class="t-date">May – Jun 2025</div>
+              </div>
+            </div>
+            <div class="t-body">
+              <ul>
+                <li>Co-lectured a dialogue interpreting module for final-year undergraduate students</li>
+                <li>Promoted interpreting as a pedagogical tool for language development</li>
+                <li>Supported students in developing bilingual and intercultural language skills</li>
+              </ul>
+            </div>
+            <div class="t-tags"><span class="t-tag">Dialogue Interpreting</span><span class="t-tag">Language Pedagogy</span><span class="t-tag">Teaching Assistantship</span></div>
+          </div>
+        </div>
+        <div class="t-item reveal">
+          <div class="t-dot"></div>
+          <div class="t-card">
+            <div class="t-header">
+              <div class="t-title">Italian Teaching Assistant (Internship)</div>
+              <div class="t-meta">
+                <div class="t-org">University of Liverpool</div>
+                <div class="t-date">Oct – Dec 2023</div>
+              </div>
+            </div>
+            <div class="t-body">
+              <ul>
+                <li>Assisted Italian language students from A1 to C1 levels</li>
+                <li>Shadowed lessons and developed supplementary teaching materials</li>
+                <li>Supported departmental administrative tasks</li>
+              </ul>
+            </div>
+            <div class="t-tags"><span class="t-tag">Italian</span><span class="t-tag">CEFR A1–C1</span><span class="t-tag">Materials Design</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERPRETING -->
+    <div class="tab-content" id="tab-interpreting">
+      <div class="timeline">
+        <div class="t-item reveal">
+          <div class="t-dot"></div>
+          <div class="t-card">
+            <div class="t-header">
+              <div class="t-title">Simultaneous & Dialogue Interpreter</div>
+              <div class="t-meta">
+                <div class="t-org">Mental Health for All (MH4ALL)</div>
+                <div class="t-date">2022 – 2023</div>
+              </div>
+            </div>
+            <div class="t-body">
+              <p>EU-funded project improving access to mental healthcare for low-language-proficiency third-country nationals. Provided interpreting support in sensitive, person-centred healthcare settings.</p>
+            </div>
+            <div class="t-tags"><span class="t-tag">Simultaneous</span><span class="t-tag">Dialogue</span><span class="t-tag">Healthcare</span><span class="t-tag">EU Project</span></div>
+          </div>
+        </div>
+        <div class="t-item reveal">
+          <div class="t-dot"></div>
+          <div class="t-card">
+            <div class="t-header">
+              <div class="t-title">Simultaneous Interpreter</div>
+              <div class="t-meta">
+                <div class="t-org">UNESCO Chair in Anthropology of Health</div>
+                <div class="t-date">Genoa</div>
+              </div>
+            </div>
+            <div class="t-body">
+              <p>Museum of Ethnomedicine of Genoa — Erasmus+ KA2 Strategic Partnership EASIP COMP. Provided simultaneous interpreting at academic and cultural events.</p>
+            </div>
+            <div class="t-tags"><span class="t-tag">Simultaneous</span><span class="t-tag">Academic</span><span class="t-tag">Erasmus+</span><span class="t-tag">UNESCO</span></div>
+          </div>
+        </div>
+        <div class="t-item reveal">
+          <div class="t-dot"></div>
+          <div class="t-card">
+            <div class="t-header">
+              <div class="t-title">Dialogue Interpreter</div>
+              <div class="t-meta">
+                <div class="t-org">MIRABILIA — International Cultural Tourism Exchange</div>
+                <div class="t-date">Genoa</div>
+              </div>
+            </div>
+            <div class="t-body">
+              <p>10th Cultural Tourism Exchange and 6th Food & Drink Tourism Exchange, Chamber of Commerce in Genoa. Facilitated multilingual dialogue for international delegates.</p>
+            </div>
+            <div class="t-tags"><span class="t-tag">Dialogue</span><span class="t-tag">Cultural</span><span class="t-tag">Tourism</span></div>
+          </div>
+        </div>
+        <div class="t-item reveal">
+          <div class="t-dot"></div>
+          <div class="t-card">
+            <div class="t-header">
+              <div class="t-title">Intercultural Mediator & Interpreter</div>
+              <div class="t-meta">
+                <div class="t-org">Synergasia</div>
+                <div class="t-date">2021 – 2022</div>
+              </div>
+            </div>
+            <div class="t-body">
+              <p>Interpreter at the National Commission for the Right of Asylum and Recognition of International Protection, Genoa. Language combinations: Italian–French, Italian–English, Italian–Ewe.</p>
+            </div>
+            <div class="t-tags"><span class="t-tag">Asylum</span><span class="t-tag">Legal</span><span class="t-tag">Italian–French</span><span class="t-tag">Italian–Ewe</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OTHER -->
+    <div class="tab-content" id="tab-other">
+      <div class="timeline">
+        <div class="t-item reveal">
+          <div class="t-dot"></div>
+          <div class="t-card">
+            <div class="t-header">
+              <div class="t-title">Institutional Representative — Mobility Visit</div>
+              <div class="t-meta">
+                <div class="t-org">University of Liverpool</div>
+                <div class="t-date">April 2025</div>
+              </div>
+            </div>
+            <div class="t-body"><p>Represented the University of Liverpool during official visits to partner universities as part of the Teaching Assistantship programme.</p></div>
+            <div class="t-tags"><span class="t-tag">Academic Service</span><span class="t-tag">Mobility</span></div>
+          </div>
+        </div>
+        <div class="t-item reveal">
+          <div class="t-dot"></div>
+          <div class="t-card">
+            <div class="t-header">
+              <div class="t-title">Freelance Language Specialist</div>
+              <div class="t-meta">
+                <div class="t-org">TELUS International</div>
+                <div class="t-date">Remote</div>
+              </div>
+            </div>
+            <div class="t-body"><p>Ewe language test creation project — developing language assessment materials for Ewe, contributing to linguistic resource development for a low-resource language.</p></div>
+            <div class="t-tags"><span class="t-tag">Ewe</span><span class="t-tag">Language Testing</span><span class="t-tag">Freelance</span></div>
+          </div>
+        </div>
+        <div class="t-item reveal">
+          <div class="t-dot"></div>
+          <div class="t-card">
+            <div class="t-header">
+              <div class="t-title">Accountant</div>
+              <div class="t-meta">
+                <div class="t-org">Epsa Market Place — Experbuy</div>
+                <div class="t-date">Bucharest</div>
+              </div>
+            </div>
+            <div class="t-body"><p>Invoice processing, supplier and client correspondence, and financial administration in a multilingual business environment.</p></div>
+            <div class="t-tags"><span class="t-tag">Finance</span><span class="t-tag">Administration</span><span class="t-tag">Romanian Context</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-eyebrow">Academic Work</div>
+      <h2 class="sec-title">Research & <em>Publications</em></h2>
+      <div class="sec-divider"></div>
+    </div>
+    <div class="research-card reveal">
+      <div class="research-type">Co-authored Paper</div>
+      <div class="research-title">
+        "The humanitarian interpreter's role as shaped by institutional documents on asylum hearings:
+        A Discourse Analysis of ideologies on interpreting in a multilanguage corpus"
+      </div>
+      <p class="research-desc">
+        Discourse analysis study examining how institutional documents shape the perceived role of
+        humanitarian interpreters in asylum proceedings, drawing on a multilingual corpus.
+        Publication in a peer-reviewed journal is currently under consideration.
+      </p>
+      <div class="research-venue">
+        <span>📍</span>
+        <span>Presented at the <strong>11th EST Congress</strong> — European Society for Translation Studies</span>
+      </div>
+    </div>
+    <div class="research-card reveal">
+      <div class="research-type">Research Interest</div>
+      <div class="research-title">Interpreting as a Pedagogical Tool in Higher Education</div>
+      <p class="research-desc">
+        Investigating the role of dialogue interpreting in developing language skills among university
+        students — combining practical teaching experience with theoretical research frameworks in
+        language pedagogy and translation studies.
+      </p>
+      <div class="research-venue">
+        <span>🏛️</span>
+        <span>University of Liverpool | Teaching Assistantship Programme</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS & EDUCATION -->
+<section id="skills">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-eyebrow">Capabilities</div>
+      <h2 class="sec-title">Skills & <em>Education</em></h2>
+      <div class="sec-divider"></div>
+    </div>
+    <div class="skills-layout">
+      <div>
+        <div class="skills-group reveal">
+          <div class="skills-group-title">Technical Tools</div>
+          <div class="skill-pills">
+            <span class="s-pill highlight">SDL Trados Studio</span>
+            <span class="s-pill highlight">AntConc</span>
+            <span class="s-pill">MS Office 365</span>
+            <span class="s-pill">Linux</span>
+            <span class="s-pill">SQL</span>
+            <span class="s-pill">Python</span>
+            <span class="s-pill">Canvas (VLE)</span>
+          </div>
+        </div>
+        <div class="skills-group reveal">
+          <div class="skills-group-title">Interpreting Modes</div>
+          <div class="skill-pills">
+            <span class="s-pill highlight">Simultaneous</span>
+            <span class="s-pill highlight">Dialogue / Liaison</span>
+            <span class="s-pill">Humanitarian</span>
+            <span class="s-pill">Legal / Asylum</span>
+            <span class="s-pill">Healthcare</span>
+            <span class="s-pill">Cultural Events</span>
+          </div>
+        </div>
+        <div class="skills-group reveal">
+          <div class="skills-group-title">Soft Skills</div>
+          <div class="skill-pills">
+            <span class="s-pill">Teamwork</span>
+            <span class="s-pill">Adaptability</span>
+            <span class="s-pill">Integrity</span>
+            <span class="s-pill">Interpersonal Skills</span>
+            <span class="s-pill">Curiosity</span>
+            <span class="s-pill">Open to Feedback</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="skills-group-title reveal" style="font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);font-weight:600;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--warm);">Education</div>
+        <div class="edu-grid" style="grid-template-columns:1fr;gap:1rem;">
+          <div class="edu-card reveal">
+            <div class="edu-degree">Master's in Translation and Interpreting</div>
+            <div class="edu-school">University of Genoa, Italy</div>
+            <div class="edu-year">Oct 2021 – Mar 2024</div>
+            <span class="edu-badge">MA</span>
+          </div>
+          <div class="edu-card reveal">
+            <div class="edu-degree">Bachelor's in Foreign Modern Languages</div>
+            <div class="edu-school">University of Eastern Piedmont, Italy</div>
+            <div class="edu-year">2017 – 2021</div>
+            <span class="edu-badge">BA</span>
+          </div>
+        </div>
+        <div class="skills-group reveal" style="margin-top:1.5rem;">
+          <div class="skills-group-title">Certifications & Memberships</div>
+          <div class="cert-item">
+            <div class="cert-dot"></div>
+            <div>
+              <div class="cert-name">TEFL Certification</div>
+              <div class="cert-detail">120 hours — Teaching English as a Foreign Language</div>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-dot"></div>
+            <div>
+              <div class="cert-name">Junior Associate Member — ITI</div>
+              <div class="cert-detail">Institute of Translation and Interpreting</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-eyebrow">Get In Touch</div>
+      <h2 class="sec-title">Let's <em>Connect</em></h2>
+      <div class="sec-divider"></div>
+    </div>
+    <div class="contact-layout">
+      <div class="contact-intro reveal">
+        <p>Open to opportunities in translation, interpreting, language teaching, and research collaboration. Based in Liverpool, UK — available for remote and on-site engagements.</p>
+        <div class="contact-links">
+          <a href="mailto:sossoukomlanjean@gmail.com" class="c-link">
+            <div class="c-link-icon">✉️</div>
+            <div class="c-link-detail">sossoukomlanjean@gmail.com <small>Email</small></div>
+          </a>
+          <a href="https://www.linkedin.com/in/jean-komlan-sossou-28443116b/" target="_blank" rel="noopener" class="c-link">
+            <div class="c-link-icon">💼</div>
+            <div class="c-link-detail">Jean Komlan Sossou <small>LinkedIn</small></div>
+          </a>
+          <a href="tel:+447766346451" class="c-link">
+            <div class="c-link-icon">📞</div>
+            <div class="c-link-detail">+44 7766 346451 <small>UK Mobile</small></div>
+          </a>
+          <div class="c-link" style="cursor:default;">
+            <div class="c-link-icon">📍</div>
+            <div class="c-link-detail">Liverpool L8, United Kingdom <small>Location</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="skills-group-title" style="font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sage-lt);font-weight:600;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid rgba(255,255,255,.1);">References Available</div>
+        <div class="ref-cards">
+          <div class="ref-card">
+            <div class="ref-name">Professor Barbara Spadaro</div>
+            <div class="ref-role">Senior Lecturer</div>
+            <div class="ref-org">University of Liverpool</div>
+          </div>
+          <div class="ref-card">
+            <div class="ref-name">Rosalba Biasini Ph.D.</div>
+            <div class="ref-role">Senior Lecturer in Italian</div>
+            <div class="ref-org">University of Liverpool</div>
+          </div>
+          <div class="ref-card">
+            <div class="ref-name">Rocco Cristiano Mente</div>
+            <div class="ref-role">Honorary Consul of Italy</div>
+            <div class="ref-org">Liverpool, United Kingdom</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">Jean <em>Komlan</em> Sossou</div>
+  <p>© 2025 · Translator · Interpreter · Researcher · Liverpool, UK</p>
+</footer>
+
+<script>
+  // Tab switching
+  function switchTab(name) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
